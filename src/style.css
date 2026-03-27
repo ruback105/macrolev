@@ -1,0 +1,265 @@
+/* ==========================================================================
+   CSS Variables & Reset
+   ========================================================================== */
+
+html {
+  --text-color: #f2ebeb;
+  --background-color: url(/images/grainy-texture.png) fixed;
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  overscroll-behavior: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'futura-pt', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+body {
+  background-color: #000;
+  color: var(--text-color);
+  overflow-x: hidden;
+}
+
+a,
+button {
+  all: unset;
+  cursor: pointer;
+  color: var(--text-color);
+  transition: transform 0.3s ease-in-out;
+  padding: 1rem;
+}
+
+a:hover,
+button:hover {
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+#header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 8rem;
+  padding-inline: 1rem;
+  z-index: 100;
+}
+
+#header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(#000000, #ffffff00);
+}
+
+#spinning-logo {
+  width: 3rem;
+  opacity: 90%;
+}
+
+h1 {
+  color: var(--text-color);
+  border: 0.3rem solid;
+  padding: 0 0.5rem;
+  letter-spacing: 0.1rem;
+}
+
+/* ==========================================================================
+   Sections (common)
+   ========================================================================== */
+
+#hero-section,
+#release-section,
+#macrosounds-section,
+#music-section,
+#free-stuff-section,
+#about-section {
+  scroll-snap-align: start;
+  min-height: 100vh;
+  width: 100vw;
+  background: var(--background-color);
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 0 0%;
+  padding-block: 6rem;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  color: var(--text-color);
+  letter-spacing: 0.3rem;
+}
+
+/* Slide-in animation */
+.slide-in {
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.slide-in.active {
+  opacity: 1;
+  transform: translateY(0%);
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+#hero-section {
+  background-image: url(/images/MACROLEV-hero-background-1.jpg);
+  background-position: center;
+  background-size: cover;
+}
+
+/* ==========================================================================
+   Release
+   ========================================================================== */
+
+.release-container {
+  max-width: 960px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.release-container img {
+  border-radius: 12px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.download-button {
+  margin-block: 1rem;
+}
+
+button {
+  border: solid 2px var(--text-color);
+}
+
+/* ==========================================================================
+   Macrosounds
+   ========================================================================== */
+
+.macrosounds-container {
+  max-width: 960px;
+  width: 100%;
+  padding-inline: 0.5rem;
+}
+
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%;
+}
+
+.video-container iframe {
+  border-radius: 12px;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   Music / Free Downloads
+   ========================================================================== */
+
+.music-container,
+.free-stuff-container {
+  max-width: 960px;
+  width: 100%;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+}
+
+.box {
+  flex-basis: 33.3333%;
+  max-width: 33.3333%;
+  padding: 0.5rem 0.5rem 0.2rem 0.5rem;
+}
+
+.box iframe {
+  border-radius: 12px;
+}
+
+/* ==========================================================================
+   About
+   ========================================================================== */
+
+.about-container {
+  max-width: 610px;
+}
+
+p {
+  color: #848484;
+  padding-inline: 0.5rem;
+  letter-spacing: 0.1rem;
+  font-weight: 300;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  font-size: 1.5rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 8rem;
+  z-index: 100;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(#00000000, #000000);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media only screen and (max-width: 767px) {
+  #hero-section {
+    background-attachment: scroll;
+  }
+
+  .box {
+    flex-basis: 100%;
+    max-width: 90%;
+  }
+}
+
+@media only screen and (min-width: 768px) {
+  #hero-section {
+    background-attachment: fixed;
+  }
+}
